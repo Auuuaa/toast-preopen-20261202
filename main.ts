@@ -1,17 +1,25 @@
-// Midnight toast: one slice, three pantry staples, zero skill, all comfort.
-// Hot honey + chilli flakes on melting salted butter is the twist.
+// A 2 a.m. toast that tastes like the kitchen forgiving you for being awake.
+// Thick bread, salted butter melting in, hot honey, a pinch of chilli.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const steps = [
-  "The 2 a.m. Hot-Honey Butter Toast:",
-  "take one thick slice of white bread and toast it until the edges are golden and the middle stays soft.",
-  "Slather on a generous knob of salted butter so it melts into every crumb,",
-  "drizzle over a spoonful of honey, then scatter a pinch of chilli flakes —",
-  "sweet, salty, buttery heat that tastes like the kitchen forgiving you for being up at midnight.",
-];
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-const recipe = steps.join(" ");
+function buildRecipe(): string {
+  const title = "The 2 a.m. Hot-Honey Butter Toast:";
+  const bread =
+    "grab one thick slice of white bread and toast it till the edges turn golden while the centre stays soft.";
+  const butter =
+    "Spread on a generous knob of salted butter and let it sink into every crumb,";
+  const finish =
+    "pour over a spoonful of honey and finish with a pinch of chilli flakes —";
+  const payoff =
+    "sweet, salty, buttery heat — the snack that makes staying up past midnight feel like the right call.";
+  return [title, bread, butter, finish, payoff].join(" ");
+}
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", recipe, "utf8");
+const recipe = buildRecipe();
+
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), recipe, "utf8");
 console.log(recipe);
